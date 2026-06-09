@@ -1,0 +1,35 @@
+{
+  "id": "apa-7-en",
+  "name": "APA 7th · 英文学术论文",
+  "citation_style": "APA 7",
+  "page": {
+    "width_cm": 21.59,
+    "height_cm": 27.94,
+    "margin_top_cm": 2.54,
+    "margin_bottom_cm": 2.54,
+    "margin_left_cm": 2.54,
+    "margin_right_cm": 2.54
+  },
+  "fonts": {
+    "body": { "latin": "Times New Roman", "east_asia": "Times New Roman", "size_pt": 12 },
+    "heading1": { "latin": "Times New Roman", "east_asia": "Times New Roman", "size_pt": 12, "bold": true, "align": "center" },
+    "heading2": { "latin": "Times New Roman", "east_asia": "Times New Roman", "size_pt": 12, "bold": true },
+    "heading3": { "latin": "Times New Roman", "east_asia": "Times New Roman", "size_pt": 12, "bold": true, "italic": true },
+    "footnote": { "latin": "Times New Roman", "east_asia": "Times New Roman", "size_pt": 10 }
+  },
+  "paragraph": {
+    "line_spacing": 2.0,
+    "first_line_indent_inch": 0.5,
+    "space_after_pt": 0
+  },
+  "footnotes": {
+    "style": "word_native",
+    "numbering": "continuous",
+    "separator": " ",
+    "guide": "apa-footnote-guide.md"
+  },
+  "languages": {
+    "en": { "latin": "Times New Roman", "east_asia": "Times New Roman" },
+    "zh": { "latin": "Times New Roman", "east_asia": "宋体" }
+  }
+}

@@ -1,0 +1,34 @@
+After unzip:
+
+  Folder name: peter_tingle/   <- open in Cursor / VS Code / Claude Code
+
+  用户请点这里/     <- writing files
+  agent/             <- Agent reads this (auto)
+  README.md          <- Full guide
+
+Writing files in 用户请点这里/:
+  文献合集/          <- upload PDFs, papers, IELTS/TOEFL samples
+  被引用文献/        <- cited excerpts by author (build_citation_index.py)
+  写作约束.md        <- your writing rules
+  保存的文风/        <- saved style presets (optional)
+  外文翻译约束范本.md <- step 2 constraint detail (merge into 写作约束.md)
+  中文草稿.md
+  英文草稿.md
+  导出格式/          <- custom Word/PDF templates (optional)
+  导出/              <- exported docx/pdf output
+
+  agent/guide.html   <- visual guide (double-click or say 打开可视化指南)
+
+STEP 1: Open folder in Cursor, VS Code, or Claude Code
+STEP 2: In Agent say: 调用peter_tingle
+        -> Reply: peter_tingle，让我帮你把灵感落于纸面
+        -> Also: 需要看图可说 打开可视化指南
+        -> First time: browse README.md (license & overview)
+        -> Agent auto-installs if needed
+STEP 3: Work in 用户请点这里/ — five-step flow:
+        ① upload literature  ② set constraints  ③ Chinese draft (optional)
+        ④ foreign draft  ⑤ confirm next chapter or full remaining
+
+---
+解压后打开文件夹，在 Agent 里说「调用peter_tingle」即可。
+详见 README.md（含使用许可：仅供个人练习，禁止未授权商用）。

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "id": "aglc4-en",
+      "name": "AGLC 4th · 英文学术论文",
+      "description": "A4、Times New Roman、1.5 倍行距、Word 脚注（AGLC4 体例）",
+      "languages": ["en", "zh"],
+      "citation": "AGLC4",
+      "path": "aglc4-en"
+    },
+    {
+      "id": "gbt7714-zh",
+      "name": "GB/T 7714 · 中文学术论文",
+      "description": "A4、宋体正文、黑体标题、1.5 倍行距、Word 脚注",
+      "languages": ["zh", "en"],
+      "citation": "GB/T 7714",
+      "path": "gbt7714-zh"
+    },
+    {
+      "id": "apa-7-en",
+      "name": "APA 7th · 英文学术论文",
+      "description": "Letter、Times New Roman 12pt、双倍行距、Word 脚注（APA 7 体例）",
+      "languages": ["en", "zh"],
+      "citation": "APA 7",
+      "path": "apa-7-en"
+    },
+    {
+      "id": "mla-9-en",
+      "name": "MLA 9th · 英文学术论文",
+      "description": "Letter、Times New Roman 12pt、双倍行距、Word 脚注（MLA 9 体例）",
+      "languages": ["en", "zh"],
+      "citation": "MLA 9",
+      "path": "mla-9-en"
+    },
+    {
+      "id": "multilingual",
+      "name": "多语言通用学术",
+      "description": "英/中/日/韩/西混排；按语种自动匹配字体",
+      "languages": ["en", "zh", "ja", "ko", "es", "fr", "de"],
+      "citation": "custom",
+      "path": "multilingual"
+    },
+    {
+      "id": "ielts-en",
+      "name": "雅思 / 托福 · 英文作文",
+      "description": "A4、Times New Roman 12pt、双倍行距、无脚注要求",
+      "languages": ["en"],
+      "citation": "none",
+      "path": "ielts-en"
+    },
+    {
+      "id": "plain",
+      "name": "无特殊格式",
+      "description": "仅结构转换，不套用版式模板",
+      "languages": ["en", "zh", "ja", "ko", "es", "fr", "de"],
+      "citation": "none",
+      "path": "plain"
+    }
+  ]
+}

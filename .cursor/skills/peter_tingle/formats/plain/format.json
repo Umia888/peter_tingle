@@ -1,0 +1,37 @@
+{
+  "id": "plain",
+  "name": "无特殊格式",
+  "citation_style": "none",
+  "page": {
+    "width_cm": 21.0,
+    "height_cm": 29.7,
+    "margin_top_cm": 2.54,
+    "margin_bottom_cm": 2.54,
+    "margin_left_cm": 3.17,
+    "margin_right_cm": 3.17
+  },
+  "fonts": {
+    "body": { "latin": "Times New Roman", "east_asia": "宋体", "size_pt": 12 },
+    "heading1": { "latin": "Times New Roman", "east_asia": "宋体", "size_pt": 14, "bold": true },
+    "heading2": { "latin": "Times New Roman", "east_asia": "宋体", "size_pt": 12, "bold": true },
+    "heading3": { "latin": "Times New Roman", "east_asia": "宋体", "size_pt": 12, "bold": true },
+    "footnote": { "latin": "Times New Roman", "east_asia": "宋体", "size_pt": 10 }
+  },
+  "paragraph": {
+    "line_spacing": 1.15,
+    "first_line_indent_inch": 0.0,
+    "space_after_pt": 6
+  },
+  "footnotes": {
+    "style": "word_native",
+    "numbering": "continuous",
+    "separator": " "
+  },
+  "languages": {
+    "en": { "latin": "Times New Roman", "east_asia": "Times New Roman" },
+    "zh": { "latin": "Times New Roman", "east_asia": "宋体" },
+    "ja": { "latin": "Times New Roman", "east_asia": "MS Mincho" },
+    "ko": { "latin": "Times New Roman", "east_asia": "Malgun Gothic" },
+    "es": { "latin": "Times New Roman", "east_asia": "Times New Roman" }
+  }
+}

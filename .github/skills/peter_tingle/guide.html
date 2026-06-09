@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>peter_tingle — 可视化指南</title>
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --muted: #5c5c5c;
+      --border: #e4e2dc;
+      --accent: #2d5a3d;
+      --accent-soft: #e8f0eb;
+      --accent-2: #3d4f7c;
+      --accent-2-soft: #eef1f8;
+      --warn-soft: #fdf6e8;
+      --warn: #8a6d2f;
+      --radius: 12px;
+      --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 32px 0 24px;
+    }
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    header p { color: var(--muted); margin-top: 8px; font-size: 0.95rem; }
+    .tagline {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 24px 0;
+    }
+    nav.tabs button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.875rem;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    nav.tabs button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    section.panel { display: none; animation: fade 0.2s ease; }
+    section.panel.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+    .card h3 {
+      font-size: 0.95rem;
+      margin: 16px 0 8px;
+      color: var(--text);
+    }
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 0 4px;
+    }
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 0 0 20px 0;
+      position: relative;
+      margin-left: 20px;
+      padding-left: 28px;
+      border-left: 2px solid var(--border);
+    }
+    .flow-step:last-child {
+      border-left-color: transparent;
+      padding-bottom: 0;
+    }
+    .flow-num {
+      flex-shrink: 0;
+      position: absolute;
+      left: -21px;
+      top: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 0 0 4px var(--surface);
+    }
+    .flow-step.optional .flow-num { background: var(--accent-2); }
+    .flow-body {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .flow-step.optional .flow-body {
+      background: var(--accent-2-soft);
+      border-color: #c5cce0;
+    }
+    .flow-body h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .flow-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+      word-break: break-word;
+    }
+    .flow-body code {
+      font-size: 0.82rem;
+      background: var(--surface);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: normal;
+      word-break: break-all;
+    }
+    .flow-arrow {
+      text-align: center;
+      color: var(--border);
+      font-size: 1.1rem;
+      margin: -8px 0 -8px 38px;
+      user-select: none;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .usage-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--surface);
+    }
+    .usage-card.primary { border-top: 3px solid var(--accent); }
+    .usage-card.secondary { border-top: 3px solid var(--accent-2); }
+    .usage-card .num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .usage-card h3 { margin: 6px 0 10px; font-size: 1.1rem; }
+    .usage-card ul { padding-left: 18px; font-size: 0.875rem; color: var(--muted); }
+    .usage-card li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--bg); font-weight: 600; }
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .doc-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .doc-item:hover, .doc-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .doc-item strong { display: block; font-size: 0.9rem; margin-bottom: 4px; }
+    .doc-item span { font-size: 0.8rem; color: var(--muted); }
+    .cmd-list { list-style: none; }
+    .cmd-list li {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .cmd-list li:last-child { border-bottom: none; }
+    .cmd-stage {
+      flex: 0 0 72px;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+    .cmd-text { color: var(--text); }
+    .branch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+    @media (max-width: 640px) { .branch { grid-template-columns: 1fr; } }
+    .branch-box {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .branch-box.thesis { background: var(--accent-soft); border: 1px solid #c5dcc9; }
+    .branch-box.exam { background: var(--accent-2-soft); border: 1px solid #c5cce0; }
+    .branch-box strong {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .path-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .path-chip {
+      display: inline-block;
+      padding: 5px 11px;
+      background: var(--surface);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .branch-box.thesis .path-chip { border-color: #b8d4be; }
+    .branch-box.exam .path-chip { border-color: #b8c4de; }
+    .path-chip.highlight {
+      font-weight: 600;
+      background: var(--surface);
+    }
+    .branch-box.thesis .path-chip.highlight { color: var(--accent); }
+    .branch-box.exam .path-chip.highlight { color: var(--accent-2); }
+    .path-sep {
+      color: var(--muted);
+      font-size: 0.75rem;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .path-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+      padding-top: 8px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .path-sub {
+      margin-bottom: 12px;
+    }
+    .path-sub:last-of-type { margin-bottom: 0; }
+    .path-sub-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .path-chip.optional {
+      border-style: dashed;
+      opacity: 0.92;
+    }
+    .branch-box.thesis .path-note { border-color: #c5dcc9; }
+    .branch-box.exam .path-note { border-color: #c5cce0; }
+    .branch-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .notice {
+      background: var(--warn-soft);
+      border: 1px solid #e8dcc0;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      color: var(--warn);
+      margin-top: 16px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .open-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>peter_tingle</h1>
+      <p>Agent Skill 可视化指南 · 把灵感落于纸面</p>
+      <span class="tagline">在 Agent 中说：调用peter_tingle</span>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="active" data-panel="flow">总流程</button>
+      <button data-panel="usage">两大用法</button>
+      <button data-panel="docs">文档地图</button>
+      <button data-panel="scene">适用场景</button>
+      <button data-panel="cmds">常用指令</button>
+    </nav>
+
+    <!-- 总流程 -->
+    <section id="flow" class="panel active">
+      <div class="card">
+        <h2>推荐使用流程（六步）</h2>
+        <p style="font-size:0.875rem;color:var(--muted);margin-bottom:14px"><code>外文翻译约束范本.md</code> 不是单独一步，而是第 ② 步确定约束时、学术论文写外文前要合并进 <code>写作约束.md</code> 的细则。</p>
+        <div class="flow">
+          <div class="flow-step">
+            <span class="flow-num">1</span>
+            <div class="flow-body">
+              <h4>上传文献</h4>
+              <p>上传 PDF / Word / 范文到 <code>用户请点这里/文献合集/</code>，或在 Agent 中说「帮我把这些文献整理进文献合集」。至少 3 篇后说「<strong>文献ok</strong>」</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">2</span>
+            <div class="flow-body">
+              <h4>确定约束条件</h4>
+              <p>说「<strong>把上传资料的文风总结成约束</strong>」→ 规则写入 <code>写作约束.md</code>；可选保存到 <code>保存的文风/</code>。<strong>学术论文且将写外文</strong>：在此步阅读并合并 <code>外文翻译约束范本.md</code> 要点</p>
+            </div>
+          </div>
+          <div class="flow-step optional">
+            <span class="flow-num">3</span>
+            <div class="flow-body">
+              <h4>修改中文草稿（可选）</h4>
+              <p>说「约束已写好」→ 按约束写/改 <code>中文草稿.md</code>。论文可跳过；雅思/托福可仅作提纲</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">4</span>
+            <div class="flow-body">
+              <h4>修改外文草稿</h4>
+              <p>在 <code>英文草稿.md</code> 按约束或按中文稿生成、润色、改结构。中文定稿后 Agent 会问是否做外文</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">5</span>
+            <div class="flow-body">
+              <h4>确认续写方式</h4>
+              <p>当前章节/文风确认后，选 <strong>逐章确认</strong>（只生成下一章）或 <strong>一次成篇</strong>（剩余全部章节）</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">6</span>
+            <div class="flow-body">
+              <h4>导出 Word / PDF</h4>
+              <p>成稿后说「<strong>导出 Word</strong>」或「<strong>导出 PDF</strong>」→ Agent 询问格式（AGLC4、GB/T 7714、APA 7、MLA 9 等）→ 成品写入 <code>用户请点这里/导出/</code>。可先「整理被引用文献」再导出</p>
+            </div>
+          </div>
+        </div>
+        <p class="branch-label">分场景路径</p>
+        <div class="branch">
+          <div class="branch-box thesis">
+            <strong>学术论文</strong>
+            <div class="path-sub">
+              <div class="path-sub-label">经中文稿</div>
+              <div class="path-track">
+                <span class="path-chip">① 文献</span><span class="path-sep">→</span>
+                <span class="path-chip">② 约束</span><span class="path-sep">→</span>
+                <span class="path-chip">③ 中文</span><span class="path-sep">→</span>
+                <span class="path-chip">④ 外文</span><span class="path-sep">→</span>
+                <span class="path-chip">⑤ 续写</span><span class="path-sep">→</span>
+                <span class="path-chip highlight">⑥ 导出</span>
+              </div>
+            </div>
+            <div class="path-sub">
+              <div class="path-sub-label">跳过中文稿</div>
+              <div class="path-track">
+                <span class="path-chip">① 文献</span><span class="path-sep">→</span>
+                <span class="path-chip">② 约束</span><span class="path-sep">→</span>
+                <span class="path-chip">④ 外文</span><span class="path-sep">→</span>
+                <span class="path-chip">⑤ 续写</span><span class="path-sep">→</span>
+                <span class="path-chip highlight">⑥ 导出</span>
+              </div>
+            </div>
+            <p class="path-note">② 约束阶段合并外文翻译细则。③ 可跳过。④ 按约束 / 按中文稿。⑤ 逐章确认 / 一次成篇。⑥ 成稿后导出 Word/PDF</p>
+          </div>
+          <div class="branch-box exam">
+            <strong>雅思 / 托福</strong>
+            <div class="path-track">
+              <span class="path-chip">① 文献</span><span class="path-sep">→</span>
+              <span class="path-chip">② 约束</span><span class="path-sep">→</span>
+              <span class="path-chip">④ 外文</span><span class="path-sep">→</span>
+              <span class="path-chip">⑤ 续写</span><span class="path-sep">→</span>
+              <span class="path-chip highlight">⑥ 导出</span>
+            </div>
+            <p class="path-note">③ 中文可仅作提纲或跳过；无外文翻译约束范本步骤。⑥ 成稿后导出 Word/PDF</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>快速启动</h2>
+        <table>
+          <tr><th>步骤</th><th>操作</th></tr>
+          <tr><td>1</td><td>Cursor / VS Code / Claude Code 打开 <code>peter_tingle</code> 文件夹</td></tr>
+          <tr><td>2</td><td>Agent 中说 <strong>「调用peter_tingle」</strong></td></tr>
+          <tr><td>3</td><td>打开 <code>用户请点这里/</code>，按 Agent 指引操作</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 两大用法 -->
+    <section id="usage" class="panel">
+      <div class="grid-2">
+        <div class="usage-card primary">
+          <div class="num">用法 ①</div>
+          <h3>总结文风</h3>
+          <ul>
+            <li>从范文 / 论文 / 真题<strong>提炼规则</strong></li>
+            <li>主要文件：<code>写作约束.md</code></li>
+            <li>指令：「把上传资料的文风总结成约束」</li>
+            <li>完成后可保存至 <code>保存的文风/</code></li>
+          </ul>
+        </div>
+        <div class="usage-card secondary">
+          <div class="num">用法 ②</div>
+          <h3>模仿写作</h3>
+          <ul>
+            <li>按已定规则<strong>写稿、改稿</strong></li>
+            <li>主要文件：<code>中文草稿.md</code>、<code>英文草稿.md</code></li>
+            <li>指令：「按约束写引言」「模仿这个文风扩写」</li>
+            <li>尚无约束 → Agent 自动调取范本</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>尚无约束却选模仿写作</h2>
+        <p style="font-size:0.875rem;color:var(--muted)">Agent 会将 <code>写作约束.md</code> 中的「示例约束」复制到「我的写作约束（当前生效）」，提醒你查看修改后再写稿。范本偏学术论文；备考雅思/托福请按需改约束。</p>
+      </div>
+    </section>
+
+    <!-- 文档地图 -->
+    <section id="docs" class="panel">
+      <div class="card">
+        <h2>用户请点这里 / 文档一览</h2>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:14px">点击卡片查看路径与说明</p>
+        <div class="doc-grid" id="docGrid"></div>
+        <div id="docDetail" class="card" style="margin-top:16px;display:none;background:var(--accent-soft);border-color:#c5dcc9">
+          <h3 id="docDetailTitle"></h3>
+          <p id="docDetailBody" style="font-size:0.875rem;color:var(--muted)"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 适用场景 -->
+    <section id="scene" class="panel">
+      <div class="card">
+        <h2>适用场景</h2>
+        <table>
+          <tr>
+            <th>场景</th><th>文献合集</th><th>写作约束</th><th>草稿</th>
+          </tr>
+          <tr>
+            <td><strong>学术论文</strong></td>
+            <td>参考文献、法规、旧稿</td>
+            <td>引用格式、章节、字数</td>
+            <td>中文论文章 → 可选英文平行稿</td>
+          </tr>
+          <tr>
+            <td><strong>雅思写作</strong></td>
+            <td>真题、范文、Band 标准</td>
+            <td>Task 1/2、目标分、结构</td>
+            <td>中文提纲 → <strong>英文作文</strong></td>
+          </tr>
+          <tr>
+            <td><strong>托福写作</strong></td>
+            <td>TPO、范文、Rubric</td>
+            <td>题型、字数、论证结构</td>
+            <td>中文大纲 → <strong>英文作文</strong></td>
+          </tr>
+          <tr>
+            <td><strong>其他外文</strong></td>
+            <td>目标语范文、教材</td>
+            <td>语种、体裁、读者</td>
+            <td>中文构思 + 目标语正文</td>
+          </tr>
+        </table>
+        <div class="notice">
+          <strong>练习声明</strong>：本 Skill 仅用于个人写作练习。正式提交课程作业、学位论文或投稿时，请自行独立写作，勿将工具生成内容直接作为提交稿。
+        </div>
+      </div>
+    </section>
+
+    <!-- 常用指令 -->
+    <section id="cmds" class="panel">
+      <div class="card">
+        <h2>和 Agent 怎么说</h2>
+        <ul class="cmd-list" id="cmdList"></ul>
+      </div>
+    </section>
+
+    <p class="open-hint">本页路径：<code>agent/guide.html</code> · 双击或在浏览器中打开即可</p>
+    <footer>
+      peter_tingle · Universal · 仅供个人免费练习使用<br>
+      小红书：88888888Richy
+    </footer>
+  </div>
+
+  <script>
+    const docs = [
+      { name: "文献合集", path: "用户请点这里/文献合集/", desc: "放 PDF、Word、范文；至少 3 篇 → 说「文献ok」" },
+      { name: "写作约束", path: "用户请点这里/写作约束.md", desc: "全文「合同」；Agent 只认「我的写作约束（当前生效）」" },
+      { name: "保存的文风", path: "用户请点这里/保存的文风/", desc: "多套文风命名存档；「加载保存的文风：xxx」" },
+      { name: "外文翻译约束细则", path: "用户请点这里/外文翻译约束范本.md", desc: "学术论文第②步约束的一部分；写外文前合并进写作约束" },
+      { name: "中文草稿", path: "用户请点这里/中文草稿.md", desc: "中文正文或提纲；定稿后 Agent 问是否做英文" },
+      { name: "英文草稿", path: "用户请点这里/英文草稿.md", desc: "外文成稿（英/日/法等任意目标语；文件名沿用「英文草稿」）；逐章或成篇" },
+      { name: "被引用文献", path: "用户请点这里/被引用文献/", desc: "稿内引用原文+位置；按作者归集；「整理被引用文献」" },
+      { name: "导出格式", path: "用户请点这里/导出格式/", desc: "自定义 Word/PDF 版式；内置 AGLC4、GB/T 7714、APA 7、MLA 9 等在 agent/formats/" },
+      { name: "导出成品", path: "用户请点这里/导出/", desc: "「导出 Word/PDF」生成的 docx/pdf" },
+    ];
+
+    const cmds = [
+      ["启动", "调用peter_tingle"],
+      ["入库", "帮我把这些文献整理进文献合集 · 文献ok"],
+      ["总结文风", "把上传资料的文风总结成约束"],
+      ["保存/加载", "保存文风，名字叫…… · 加载保存的文风：xxx"],
+      ["模仿写作", "按约束写中文引言 · 模仿这个文风扩写第二节"],
+      ["衔接英文", "中文可以了，做英文，按约束生成"],
+      ["确认进度", "约束已写好，先写中文 · 跳过中文直接写外文 · 英文文风改好了，逐章确认"],
+      ["引用索引", "整理被引用文献 · 检查引用是否都已登记"],
+      ["导出", "导出 Word · 导出 PDF · 列出导出格式"],
+    ];
+
+    const grid = document.getElementById("docGrid");
+    const detail = document.getElementById("docDetail");
+    docs.forEach((d, i) => {
+      const el = document.createElement("div");
+      el.className = "doc-item";
+      el.innerHTML = `<strong>${d.name}</strong><span>${d.path}</span>`;
+      el.onclick = () => {
+        document.querySelectorAll(".doc-item").forEach(x => x.classList.remove("selected"));
+        el.classList.add("selected");
+        detail.style.display = "block";
+        document.getElementById("docDetailTitle").textContent = d.name;
+        document.getElementById("docDetailBody").textContent = d.desc + " · 路径：" + d.path;
+      };
+      grid.appendChild(el);
+      if (i === 0) el.click();
+    });
+
+    const cmdList = document.getElementById("cmdList");
+    cmds.forEach(([stage, text]) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="cmd-stage">${stage}</span><span class="cmd-text">${text}</span>`;
+      cmdList.appendChild(li);
+    });
+
+    document.querySelectorAll("nav.tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("section.panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.panel).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
